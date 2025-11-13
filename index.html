@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Assignments — Red/Pink Viewer</title>
+  <style>
+    :root {
+      --bg: #fff5f7;
+      --bg-accent: #ffe3ea;
+      --primary: #e91e63;
+      --primary-700: #c2185b;
+      --danger: #b00020;
+      --text: #3a3a3a;
+      --card: #ffffff;
+      --border: #ffd1dc;
+      --shadow: 0 10px 25px rgba(233, 30, 99, 0.15);
+      --radius: 14px;
+    }
+
+    html, body {
+      height: 100%;
+    }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+        Ubuntu, Cantarell, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji",
+        "Segoe UI Emoji";
+      color: var(--text);
+      background: linear-gradient(180deg, var(--bg) 0%, #ffffff 100%);
+      display: grid;
+      grid-template-rows: auto auto 1fr;
+      gap: 16px;
+    }
+
+    header {
+      padding: 24px 20px 0 20px;
+    }
+    .title {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+    .title h1 {
+      margin: 0;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      background: linear-gradient(90deg, var(--primary) 0%, var(--danger) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .subtitle {
+      margin: 6px 0 0 0;
+      opacity: 0.8;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 0 20px;
+    }
+    .tab {
+      padding: 10px 14px;
+      background: #ffd54f;
+      border: 1px solid rgba(0,0,0,0.08);
+      border-radius: 999px;
+      cursor: pointer;
+      color: #1f1f1f;
+      box-shadow: var(--shadow);
+      transition: transform 120ms ease, background 120ms ease, color 120ms ease;
+      user-select: none;
+      font-weight: 600;
+    }
+    .tab:hover {
+      transform: translateY(-2px);
+      filter: brightness(0.98);
+    }
+    .tab.active {
+      background: var(--danger);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    /* Separate style for control buttons */
+    .control-btn {
+      padding: 8px 12px;
+      background: #ffd54f;
+      border: 1px solid rgba(0,0,0,0.08);
+      border-radius: 999px;
+      cursor: pointer;
+      color: #1f1f1f;
+      box-shadow: var(--shadow);
+      transition: transform 120ms ease;
+      user-select: none;
+      font-weight: 600;
+    }
+    .control-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(0.95);
+    }
+
+    .frame-wrap {
+      margin: 0 20px 20px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      height: calc(100vh - 170px);
+      min-height: 420px;
+    }
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: #fff;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="title">
+      <h1>AI Assignments FOR GROUP D</h1>
+      <span class="subtitle">One page, seven modules — in red & pink</span>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Assignments">
+    <button class="tab active" role="tab" aria-selected="true" data-target="car/index.html">Car</button>
+    <button class="tab" role="tab" aria-selected="false" data-target="foundations/index.html">Foundations</button>
+    <button class="tab" role="tab" aria-selected="false" data-target="mountaincar/index.html">MountainCar</button>
+    <button class="tab" role="tab" aria-selected="false" data-target="pacman/index.html">Pacman</button>
+    <button class="tab" role="tab" aria-selected="false" data-target="route/index.html">Route</button>
+    <button class="tab" role="tab" aria-selected="false" data-target="scheduling/index.html">Scheduling</button>
+    <button class="tab" role="tab" aria-selected="false" data-target="sentiment/index.html">Sentiment</button>
+  </nav>
+
+  <div class="frame-wrap">
+    <div style="display:flex; align-items:center; justify-content: flex-end; gap:8px; padding:10px 12px; background: var(--bg-accent); border-bottom:1px solid var(--border)">
+      <button id="btnOpen" class="control-btn">Open in new tab</button>
+      <button id="btnReload" class="control-btn">Reload</button>
+    </div>
+    <iframe id="assignmentFrame" title="Assignment viewer" src="car/index.html"></iframe>
+  </div>
+
+  <script>
+    (function () {
+      const tabs = Array.from(document.querySelectorAll('.tab'));
+      const frame = document.getElementById('assignmentFrame');
+      const btnOpen = document.getElementById('btnOpen');
+      const btnReload = document.getElementById('btnReload');
+
+      function activate(tab) {
+        tabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        const target = tab.getAttribute('data-target');
+        if (target && frame) {
+          frame.src = target;
+        }
+        tabs.forEach(t => t.setAttribute('aria-selected', String(t === tab)));
+      }
+
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => activate(tab));
+        tab.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            activate(tab);
+          }
+        });
+      });
+
+      if (btnOpen) {
+        btnOpen.addEventListener('click', () => {
+          if (frame && frame.src) {
+            window.open(frame.src, '_blank');
+          }
+        });
+      }
+      if (btnReload) {
+        btnReload.addEventListener('click', () => {
+          if (frame) {
+            const current = frame.src;
+            frame.src = current;
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
